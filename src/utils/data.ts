@@ -478,6 +478,7 @@ export function parseVessloData(content: string): VessloData {
       isDeleted: a.isDeleted === true,
       isSkipped: a.isSkipped === true,
       isIgnored: a.isIgnored === true,
+      requiresAdministrator: a.requiresAdministrator === true,
     };
   });
 
