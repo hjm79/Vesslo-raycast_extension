@@ -1,6 +1,10 @@
 # Vesslo Changelog
 
-## [Clearer App Details and Request Filters] - {PR_MERGE_DATE}
+## [Administrator Homebrew Updates] - {PR_MERGE_DATE}
+
+- Keep Homebrew updates that need an administrator password in the update lists, marked with a lock. Update in Vesslo (Admin Password) opens the app in Vesslo, which asks for the password. Bulk Homebrew Update cannot select these apps and explains why.
+
+## [Clearer App Details and Request Filters] - 2026-11-30
 
 - Organize app versions, sources, and identity fields in native detail metadata while keeping review warnings visible.
 - Open an app in Vesslo or show it in Finder directly from View App Details, now available with `⌘⇧I`.
