@@ -36,7 +36,9 @@ export function AppActions({
             <Action
               title={
                 policy.update.kind === "handoff"
-                  ? "Update in Vesslo"
+                  ? app.requiresAdministrator === true
+                    ? "Update in Vesslo (Admin Password)"
+                    : "Update in Vesslo"
                   : "Open in App Store"
               }
               icon={Icon.Download}
