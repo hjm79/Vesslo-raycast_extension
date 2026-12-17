@@ -188,3 +188,12 @@ test("full app details expose only identity copying and mark deleted records as 
   assert.equal(collect(detail.props.actions, "Action").length, 0);
   assert.equal(collect(detail.props.actions, "Action.Push").length, 0);
 });
+
+test("administrator Homebrew updates explain the Vesslo password step", () => {
+  const admin = appDetailMarkdown(
+    { ...fixture, requiresAdministrator: true },
+    null,
+  );
+  assert.match(admin, /needs an administrator password/);
+  assert.doesNotMatch(appDetailMarkdown(fixture, null), /administrator password/);
+});

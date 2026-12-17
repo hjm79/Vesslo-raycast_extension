@@ -48,6 +48,8 @@ function candidateReason(app: VessloApp): string | null {
   if (app.isIgnored) return "A selected app is ignored.";
   if (app.currentTargetSkipped !== false)
     return "A selected target is skipped or its current skip state is unavailable.";
+  if (app.requiresAdministrator === true)
+    return "A selected Homebrew update needs an administrator password. Update it in Vesslo instead.";
   if (
     app.exportContract !== "current" ||
     app.isVisibleInUpdates !== true ||

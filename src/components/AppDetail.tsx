@@ -2,6 +2,7 @@ import { Action, ActionPanel, Detail, Icon, List } from "@raycast/api";
 import { VessloApp } from "../types";
 import { openInVesslo, performAppAction } from "../utils/actions";
 import { auditReviewMarkdown } from "../utils/audit-warning";
+import { isUpdatableApp } from "../utils/update-filter";
 import {
   displayText,
   markdownText,
@@ -60,11 +61,18 @@ export function AppDetailMetadata({
   );
 }
 
+export const ADMINISTRATOR_UPDATE_NOTE =
+  "This Homebrew update needs an administrator password. Update it in Vesslo, which asks for the password. It cannot be selected in Bulk Homebrew Update.";
+
 export function appDetailMarkdown(
   app: VessloApp,
   reviewReason: string | null,
 ): string {
-  return `${reviewReason ? `> ${markdownText(reviewReason, 640)}\n\n` : ""}${auditReviewMarkdown(app, "review", "nativeMetadata")}`;
+  const adminNote =
+    app.requiresAdministrator === true && isUpdatableApp(app)
+      ? `> ${ADMINISTRATOR_UPDATE_NOTE}\n\n`
+      : "";
+  return `${reviewReason ? `> ${markdownText(reviewReason, 640)}\n\n` : ""}${adminNote}${auditReviewMarkdown(app, "review", "nativeMetadata")}`;
 }
 
 export function AppDetail({

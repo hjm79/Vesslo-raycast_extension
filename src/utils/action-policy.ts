@@ -155,7 +155,12 @@ function resolveUpdateAction(
         "The installed app path is unavailable or unverified. Recheck it in Vesslo.",
     };
   }
-  if (route === "homebrew" && context.data) {
+  // Vesslo asks for the administrator password itself, so this opens the app instead of a review request.
+  if (
+    route === "homebrew" &&
+    context.data &&
+    app.requiresAdministrator !== true
+  ) {
     const reason = homebrewReviewSelectionReason(
       context.data,
       [app],

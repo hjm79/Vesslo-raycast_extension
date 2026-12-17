@@ -73,6 +73,8 @@ export interface VessloApp {
   isDeleted: boolean;
   isSkipped: boolean;
   isIgnored: boolean;
+  /** Vesslo runs this Homebrew update with an administrator password; it cannot be handed off. */
+  requiresAdministrator?: boolean;
 }
 
 export type ExportCheckPhase = "unverified" | "checking" | "ready" | "failed";

@@ -17,6 +17,9 @@ const { homebrewSelectionDriftReason } = require(
   path.join(build, "utils/action-policy"),
 );
 const { parseVessloData } = require(path.join(build, "utils/data"));
+const { homebrewReviewSelectionReason } = require(
+  path.join(build, "utils/handoff-execution"),
+);
 const { schema3Fixture } = require("./helpers/readiness-fixture.cjs");
 const fixture = require("./fixtures/current-app.json");
 
@@ -727,4 +730,37 @@ test("count disagreement and unverifiable current counts never grant update hand
   const mixed = context([item, legacy]);
   assert.equal(resolveAppActions(item, mixed).update.kind, "review");
   assert.match(resolveBulkAction([item], mixed).reason, /Legacy or incomplete/);
+});
+
+test("administrator Homebrew updates open Vesslo instead of a review request", () => {
+  const raw = schema3Fixture();
+  raw.apps[0].requiresAdministrator = true;
+  const parsed = parseVessloData(JSON.stringify(raw));
+  assert.equal(parsed.apps[0].requiresAdministrator, true);
+  assert.equal(
+    parseVessloData(JSON.stringify(schema3Fixture())).apps[0]
+      .requiresAdministrator,
+    false,
+  );
+
+  const ctx = readinessContext();
+  const admin = { ...ctx.data.apps[0], requiresAdministrator: true };
+  const adminCtx = {
+    ...ctx,
+    data: { ...ctx.data, apps: [admin, ...ctx.data.apps.slice(1)] },
+  };
+  const policy = resolveAppActions(admin, adminCtx);
+  assert.deepEqual(policy.update, {
+    kind: "handoff",
+    bundleId: admin.bundleId,
+    route: "homebrew",
+  });
+  assert.equal(policy.visibleInUpdates, true);
+  assert.equal(policy.reviewReason, null);
+  const bulk = resolveBulkAction(adminCtx.data.apps, adminCtx);
+  assert.ok(bulk.candidates.some((item) => item.id === admin.id));
+  assert.match(
+    homebrewReviewSelectionReason(adminCtx.data, [admin]),
+    /administrator password/,
+  );
 });

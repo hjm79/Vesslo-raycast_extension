@@ -5,7 +5,11 @@ import { auditWarningAccessory } from "../utils/audit-warning";
 import { resolveAppActions } from "../utils/action-policy";
 import { VessloDataState } from "../utils/data-state";
 import { AppActions } from "./AppActions";
-import { AppDetailMetadata, appDetailMarkdown } from "./AppDetail";
+import {
+  ADMINISTRATOR_UPDATE_NOTE,
+  AppDetailMetadata,
+  appDetailMarkdown,
+} from "./AppDetail";
 import {
   displayText,
   installedAppIconPath,
@@ -112,6 +116,13 @@ export function SharedAppListItem({
     accessories.push({
       icon: { source: Icon.ArrowUpCircle, tintColor: Color.Green },
       tooltip: "Update available",
+    });
+  }
+
+  if (hasUpdate && !reviewOnly && app.requiresAdministrator === true) {
+    accessories.push({
+      icon: { source: Icon.Lock, tintColor: Color.Orange },
+      tooltip: ADMINISTRATOR_UPDATE_NOTE,
     });
   }
 
